@@ -5,7 +5,7 @@ Aplikasi web interaktif ini dibangun menggunakan **Streamlit** untuk menyajikan 
 :::{note}
 **Akses Aplikasi Demo (Streamlit Cloud):**
 Aplikasi web GIS interaktif untuk peta LULC Jawa Timur, komparasi model, dan simulator prediksi 11 band dapat langsung diakses secara publik melalui:
-- **Link Demo Web:** [https://rev-uts-klasifikasi-jawa-timur.streamlit.app/](https://rev-uts-klasifikasi-jawa-timur.streamlit.app/)
+- **Link Demo Web:** [https://klasifikasi-tutupan-lahan.streamlit.app/](https://klasifikasi-tutupan-lahan.streamlit.app/)
 :::
 
 ---

@@ -1,0 +1,36 @@
+# Daftar Isi Sidebar (Jupyter Book)
+format: jb-book
+root: intro
+
+chapters:
+  - file: "Klasifikasi Audio Sawmill/README"
+    title: "1. Klasifikasi Audio Sawmill"
+    sections:
+      - file: "Klasifikasi Audio Sawmill/1.crawling sound"
+        title: "Crawling Data Audio"
+      - file: "Klasifikasi Audio Sawmill/2.potong_audio"
+        title: "Pemotongan Audio (Segmentation)"
+      - file: "Klasifikasi Audio Sawmill/3.5.pilih 100 acak"
+        title: "Sampling Data (100 Sampel)"
+      - file: "Klasifikasi Audio Sawmill/3.ekstraksi audio"
+        title: "Ekstraksi Fitur Audio"
+      - file: "Klasifikasi Audio Sawmill/4.klasifikasi-audio"
+        title: "Pemodelan & Klasifikasi"
+      - file: "Klasifikasi Audio Sawmill/5.klasifikasi-tanpa-strategi"
+        title: "Eksperimen Tanpa Strategi"
+      - file: "Klasifikasi Audio Sawmill/5.testing"
+        title: "Pengujian Model"
+
+  - file: "Klasifikasi Sepatu Rapi Atau Tidak/README"
+    title: "2. Klasifikasi Sepatu Rapi Atau Tidak"
+    sections:
+      - file: "Klasifikasi Sepatu Rapi Atau Tidak/training/train_mobilenetv2"
+        title: "Training Model MobileNetV2"
+
+  - file: "Klasifikasi tutupan lahan/APP MODEL"
+    title: "3. Klasifikasi Tutupan Lahan"
+    sections:
+      - file: "Klasifikasi tutupan lahan/Penjelasan Referensi index"
+        title: "Referensi Indeks Spektral"
+      - file: "Klasifikasi tutupan lahan/ambil_data_jatim_60m"
+        title: "Akuisisi Data & Pemodelan LULC"

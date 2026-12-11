@@ -1,0 +1,39 @@
+# Konfigurasi Jupyter Book - Proyek Sains Data
+title: Proyek Sains Data
+author: Ahmad Soleh Majid, Moh Andri Firmansyah, Alif Baiatur Ridhwan E. H
+copyright: "2026"
+
+# Jangan eksekusi ulang notebook saat build (gunakan output yang sudah tersimpan)
+execute:
+  execute_notebooks: off
+
+# Pengaturan HTML & Tema
+html:
+  use_issues_button: false
+  use_repository_button: true
+
+# Link Repository GitHub
+repository:
+  url: https://github.com/SolehMajid/PSD-AKHIR
+  branch: main
+
+# Abaikan file yang bukan bagian dari halaman Jupyter Book
+exclude_patterns:
+  - _build
+  - Thumbs.db
+  - .DS_Store
+  - "**.ipynb_checkpoints"
+  - README.md
+  - "Klasifikasi tutupan lahan/REV UTS.md"
+
+# Ekstensi Sphinx tambahan (mendukung tombol download, myst, dll)
+parse:
+  myst_enable_extensions:
+    - colon_fence
+    - deflist
+    - dollarmath
+    - html_admonition
+    - html_image
+    - linkify
+    - substitution
+    - tasklist

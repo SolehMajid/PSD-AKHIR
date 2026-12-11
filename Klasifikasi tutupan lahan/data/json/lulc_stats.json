@@ -1,0 +1,76 @@
+{
+  "centroid": {
+    "Bangunan (Built-up)": {
+      "count": 198496,
+      "pct": 3.37,
+      "ha": 285834.2,
+      "km2": 2858.34,
+      "display": "🏘️ Bangunan (Built-up)"
+    },
+    "Lahan Pertanian (Sawah)": {
+      "count": 670837,
+      "pct": 11.38,
+      "ha": 966005.3,
+      "km2": 9660.05,
+      "display": "🌾 Lahan Pertanian (Sawah)"
+    },
+    "Perairan (Water Body)": {
+      "count": 2520421,
+      "pct": 42.76,
+      "ha": 3629406.2,
+      "km2": 36294.06,
+      "display": "💧 Perairan (Water Body)"
+    },
+    "Hutan Biasa": {
+      "count": 2241222,
+      "pct": 38.02,
+      "ha": 3227359.7,
+      "km2": 32273.6,
+      "display": "🌳 Hutan Biasa"
+    },
+    "Hutan Mangrove": {
+      "count": 263594,
+      "pct": 4.47,
+      "ha": 379575.4,
+      "km2": 3795.75,
+      "display": "🌿 Hutan Mangrove"
+    }
+  },
+  "pixel": {
+    "Bangunan (Built-up)": {
+      "count": 221294,
+      "pct": 3.75,
+      "ha": 318663.4,
+      "km2": 3186.63,
+      "display": "🏘️ Bangunan (Built-up)"
+    },
+    "Lahan Pertanian (Sawah)": {
+      "count": 349120,
+      "pct": 5.92,
+      "ha": 502732.8,
+      "km2": 5027.33,
+      "display": "🌾 Lahan Pertanian (Sawah)"
+    },
+    "Perairan (Water Body)": {
+      "count": 2546393,
+      "pct": 43.2,
+      "ha": 3666805.9,
+      "km2": 36668.06,
+      "display": "💧 Perairan (Water Body)"
+    },
+    "Hutan Biasa": {
+      "count": 2749359,
+      "pct": 46.64,
+      "ha": 3959077.0,
+      "km2": 39590.77,
+      "display": "🌳 Hutan Biasa"
+    },
+    "Hutan Mangrove": {
+      "count": 28404,
+      "pct": 0.48,
+      "ha": 40901.8,
+      "km2": 409.02,
+      "display": "🌿 Hutan Mangrove"
+    }
+  }
+}

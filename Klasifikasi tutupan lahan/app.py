@@ -80,10 +80,29 @@ def load_datasets():
 
 @st.cache_resource
 def load_models():
+    from sklearn.ensemble import RandomForestClassifier
+
     p1 = os.path.join(BASE_DIR, "model_rf.pkl")
     p2 = os.path.join(BASE_DIR, "model_rf_pixel.pkl")
-    m_cent = joblib.load(p1) if os.path.exists(p1) else None
-    m_pix = joblib.load(p2) if os.path.exists(p2) else None
+    df_cent, df_pix = load_datasets()
+
+    def _load_or_fit(path, df, n_estimators):
+        if os.path.exists(path):
+            try:
+                return joblib.load(path)
+            except Exception:
+                pass
+        if df is not None and "kelas_nama" in df.columns:
+            valid = df.dropna(subset=FEATURE_COLS + ["kelas_nama"])
+            clf = RandomForestClassifier(
+                n_estimators=n_estimators, random_state=42, n_jobs=-1
+            )
+            clf.fit(valid[FEATURE_COLS], valid["kelas_nama"])
+            return clf
+        return None
+
+    m_cent = _load_or_fit(p1, df_cent, 200)
+    m_pix = _load_or_fit(p2, df_pix, 150)
     return m_cent, m_pix
 
 df_centroid, df_all_pixels = load_datasets()

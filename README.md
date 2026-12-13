@@ -2,8 +2,8 @@
 
 Dokumentasi web statis (Jupyter Book) untuk 3 proyek klasifikasi mata kuliah **Proyek Sains Data (IF-5B)**:
 
-1. **Klasifikasi Audio Sawmill** (`Sawmill` vs `Non-Sawmill`) — Librosa 74 Fitur & Random Forest
-2. **Klasifikasi Sepatu Rapi Atau Tidak** (`RAPI` vs `BERANTAKAN`) — Transfer Learning MobileNetV2 & ESP32-CAM
+1. **Klasifikasi Audio Sawmill** (`Sawmill` vs `Non-Sawmill`) — Librosa 74 Fitur & Random Forest ([Demo Web](https://kelompok-3-b.proyeksainsdata.my.id))
+2. **Klasifikasi Sepatu Rapi Atau Tidak** (`RAPI` vs `BERANTAKAN`) — Transfer Learning MobileNetV2 & ESP32-CAM ([Demo Web](https://lokonenk.pythonanywhere.com/))
 3. **Klasifikasi Tutupan Lahan Jawa Timur** (5 Kelas LULC Sentinel-2A 60m) — 36 Fitur Spektral & Random Forest ([Demo Streamlit](https://klasifikasi-tutupan-lahan.streamlit.app/))
 
 ## Website Dokumentasi

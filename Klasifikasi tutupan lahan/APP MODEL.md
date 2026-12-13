@@ -10,7 +10,32 @@ Aplikasi web GIS interaktif untuk peta LULC Jawa Timur, komparasi model, dan sim
 
 ---
 
-## 1. Fitur Utama Dashboard Web GIS (Rev Model)
+## 1. Business Understanding
+
+- **Latar Belakang Masalah:** Provinsi Jawa Timur memiliki dinamika penggunaan dan tutupan lahan (*Land Use / Land Cover* — LULC) yang tinggi, mencakup kawasan perkotaan/permukiman, lahan pertanian produktif, ekosistem hutan daratan, hutan mangrove pesisir, dan perairan. Pemetaan tutupan lahan secara manual di wilayah seluas Jawa Timur memakan waktu lama dan biaya survei lapangan yang besar.
+- **Tujuan Bisnis:** Menyediakan sistem klasifikasi dan pemetaan tutupan lahan otomatis berbasis citra satelit resolusi 60 meter serta dashboard Web GIS interaktif yang membantu pemangku kepentingan memantau estimasi luas dan sebaran 5 kelas tutupan lahan di Jawa Timur.
+- **Tujuan Teknis (*Data Science Goal*):** Membangun model *Machine Learning* (**Random Forest**) menggunakan 11 band spektral Sentinel-2A dan 25 indeks spektral berbasis literatur jurnal, serta membandingkan pendekatan ekstraksi **Centroid** vs **Full-Pixel** dengan validasi **Spatial Group Split** untuk mencegah kebocoran data spasial (*spatial data leakage*).
+- **Kriteria Keberhasilan:** Model mampu memisahkan 5 kelas tutupan lahan (termasuk kelas yang secara spektral mirip seperti *Hutan Biasa* vs *Hutan Mangrove*) dengan akurasi tinggi dan menghasilkan peta tematik interaktif beserta simulator prediksi 11 band di Streamlit Cloud.
+
+---
+
+## 2. Data Understanding
+
+- **Sumber Citra Satelit:** Citra multispektral **Sentinel-2A** yang diakuisisi melalui *Copernicus Data Space Ecosystem (CDSE)* menggunakan protokol **openEO** untuk periode **1–31 Agustus 2024** (musim kemarau dengan tutupan awan terendah) pada resolusi **60 meter** (total **5.894.570 piksel** daratan Jawa Timur).
+- **Data Sampel Ground Truth (`data/geojson/`):** Sebanyak **270 poligon sampel digitasi** tersebar di seluruh Jawa Timur yang terbagi ke dalam 5 kelas target:
+  - **Bangunan (*Built-up*):** 60 poligon (`building.geojson`)
+  - **Lahan Pertanian (*Sawah*):** 60 poligon (`sawah.geojson`)
+  - **Perairan (*Water Body*):** 50 poligon (`perairan.geojson`)
+  - **Hutan Biasa (*Forest*):** 50 poligon (`Hutan Biasa.geojson`)
+  - **Hutan Mangrove (*Mangrove*):** 50 poligon (`Mangrove.geojson`)
+- **Dua Skema Ekstraksi Dataset (`data/csv/`):**
+  1. **Dataset Centroid (`dataset_sampel_5kelas_jatim.csv`):** 1 titik tengah representatif per poligon (**270 sampel**).
+  2. **Dataset Full-Pixel (`dataset_sampel_all_pixels_jatim.csv`):** Seluruh piksel murni di dalam 270 poligon (**52.248 piksel**).
+- **Struktur Fitur (36 Fitur Numerik):** Terdiri dari **11 Band Spektral asli** (`B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11, B12`) dan **25 Indeks Spektral Jurnal** (seperti `NDVI`, `EVI`, `SAVI`, `BSI`, `NDBI`, `REMI`, `MVI`, `MNDWI`, `AWEIsh`, `SMBWI`) untuk mempertajam pemisahan antar kelas.
+
+---
+
+## 3. Fitur Utama Dashboard Web GIS (Rev Model)
 
 1. **Dukungan Dua Model Machine Learning (Dual-Model Switcher)**:
    - **Model 1: Centroid (`model_rf.pkl`)**: Dilatih dari titik tengah poligon representatif (202 train, 68 test centroid, akurasi 75.00%).
@@ -40,7 +65,7 @@ Aplikasi web GIS interaktif untuk peta LULC Jawa Timur, komparasi model, dan sim
 
 ---
 
-## 2. Bedah Arsitektur & Fungsi Utama Kode (`app.py`)
+## 4. Bedah Arsitektur & Fungsi Utama Kode (`app.py`)
 
 Aplikasi Streamlit pada folder ini (`Klasifikasi tutupan lahan/app.py`) dirancang agar tetap ringan dan cepat saat dijalankan di `streamlit.io` tanpa harus memuat file raster `.tif` berukuran besar (~495 MB):
 

@@ -5,12 +5,32 @@ Halaman ini mendokumentasikan alur lengkap sistem **pemantauan dan klasifikasi a
 :::{note}
 **Akses Aplikasi Demo (Server Kampus):**
 Aplikasi *real-time monitoring* dan unggah file audio dijalankan terpisah pada server kampus:
-- **Link Demo Web:** `[Tambahkan URL Server Kampus di sini]`
+- **Link Demo Web:** [https://kelompok-3-b.proyeksainsdata.my.id](https://kelompok-3-b.proyeksainsdata.my.id)
 :::
 
 ---
 
-## 1. Arsitektur Pipeline (7 Tahap Notebook)
+## 1. Business Understanding
+
+- **Latar Belakang Masalah:** Aktivitas pembalakan atau penggergajian kayu menggunakan mesin gergaji (*sawmill*) di sekitar kawasan hutan dan lingkungan sering berlangsung tanpa terpantau secara langsung. Pemantauan manual membutuhkan sumber daya manusia besar dan tidak efektif dilakukan selama 24 jam.
+- **Tujuan Bisnis:** Membangun sistem pemantauan akustik otomatis yang mampu mendeteksi keberadaan suara mesin *sawmill* secara *real-time* dari suara lingkungan sekitar serta mengirimkan peringatan dini secara otomatis ke pengawas melalui WhatsApp.
+- **Tujuan Teknis (*Data Science Goal*):** Membangun model klasifikasi biner (`SAWMIL` vs `NON SAWMIL`) berbasis ekstraksi fitur akustik Librosa yang akurat, ringan untuk inferensi *real-time* (jendela 2,5 detik), dan tahan terhadap variasi volume/jarak rekaman melalui normalisasi *Automatic Gain Control* (AGC).
+- **Kriteria Keberhasilan:** Model mencapai akurasi validasi silang (*Cross-Validation*) dan pengujian (*holdout test*) yang tinggi dengan tingkat *false positive* rendah agar peringatan WhatsApp hanya terpicu saat suara mesin gergaji benar-benar terdeteksi kontinu ≥ 10 detik.
+
+---
+
+## 2. Data Understanding
+
+- **Sumber & Pengumpulan Data:**
+  - Data audio lingkungan (`NON SAWMIL`) dikumpulkan melalui proses *crawling* dari daftar tautan TikTok menggunakan **TikWM API** (`1.crawling sound.ipynb`) dan dicatat metadatanya ke `log_crawling_sound.csv`.
+  - Data suara mesin gergaji (`SAWMIL`) dan segmen `NON SAWMIL` diseragamkan durasinya melalui pemotongan *non-destructive* sepanjang **5,0 detik per segmen** (`2.potong_audio.ipynb`).
+- **Keseimbangan Kelas (*Class Balance*):** Karena jumlah segmen audio `NON SAWMIL` hasil pemotongan jauh lebih banyak daripada `SAWMIL`, dilakukan *random sampling* tepat **100 segmen acak** (`3.5.pilih 100 acak.ipynb`) agar distribusi kedua kelas seimbang dan model tidak bias terhadap kelas mayoritas.
+- **Representasi Fitur Numerik:** Setiap file audio dimuat pada *sample rate* `22050 Hz` lalu diekstrak menjadi **74 fitur akustik numerik** (MFCC, Chroma STFT, Spectral Centroid, Spectral Bandwidth, Spectral Rolloff, ZCR, dan RMS dalam agregasi `mean` & `std`) yang tersimpan dalam `hasil_ekstraksi_audio.csv`.
+- **Tantangan Data:** Perbedaan intensitas/volume rekaman antar sumber (rekaman dekat vs rekaman jarak jauh/HP) diatasi dengan normalisasi amplitudo adaptif (**AGC**) pada tahap pengujian dan deployment.
+
+---
+
+## 3. Arsitektur Pipeline (7 Tahap Notebook)
 
 Seluruh proses mulai dari pengumpulan data hingga pengujian model terdokumentasi secara berurutan pada menu sub-bab di sebelah kiri:
 
@@ -26,7 +46,7 @@ Seluruh proses mulai dari pengumpulan data hingga pengujian model terdokumentasi
 
 ---
 
-## 2. Bedah Ekstraksi 74 Fitur Akustik (`extract_features`)
+## 4. Bedah Ekstraksi 74 Fitur Akustik (`extract_features`)
 
 Pada tahap ekstraksi fitur (`3.ekstraksi audio.ipynb`), setiap file audio dimuat dengan *sample rate* standar **`sr=22050` Hz** melalui `librosa.load(file_path, sr=22050)`. Untuk mengubah sinyal deret waktu (*time-series*) menjadi vektor fitur tabular, setiap fitur dihitung nilai **`mean` (rata-rata)** dan **`std` (standar deviasi)**-nya:
 
@@ -43,7 +63,7 @@ Pada tahap ekstraksi fitur (`3.ekstraksi audio.ipynb`), setiap file audio dimuat
 
 ---
 
-## 3. Arsitektur Deployment Real-Time (Server Kampus)
+## 5. Arsitektur Deployment Real-Time (Server Kampus)
 
 Pada sistem produksi yang berjalan di server kampus:
 1. **Model Terlatih:** Menggunakan `RandomForestClassifier` (Scikit-Learn) yang disimpan dalam format `.joblib`.
@@ -53,7 +73,7 @@ Pada sistem produksi yang berjalan di server kampus:
 
 ---
 
-## 4. Publikasi / Paper Ilmiah (ELTIKOM)
+## 6. Publikasi / Paper Ilmiah (ELTIKOM)
 
 Dokumen paper terkait penelitian klasifikasi audio sawmill ini dapat diunduh melalui tautan berikut:
 

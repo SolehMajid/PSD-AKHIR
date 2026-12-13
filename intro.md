@@ -21,8 +21,8 @@ Website dokumentasi statis ini memuat rangkaian pengerjaan, eksperimen, pemodela
 
 | No | Proyek | Fokus & Metode | Platform Demo / Deploy |
 | :---: | :--- | :--- | :--- |
-| 1 | **Klasifikasi Audio Sawmill** | Deteksi suara mesin gergaji kayu (*Sawmill vs Non-Sawmill*) berbasis fitur audio Librosa & Random Forest | Server Kampus *(tautan menyusul)* |
-| 2 | **Klasifikasi Sepatu Rapi Atau Tidak** | Klasifikasi citra penataan sepatu berbasis *Transfer Learning* MobileNetV2 | Server Kampus *(tautan menyusul)* |
+| 1 | **Klasifikasi Audio Sawmill** | Deteksi suara mesin gergaji kayu (*Sawmill vs Non-Sawmill*) berbasis fitur audio Librosa & Random Forest | [Web Demo Sawmill](https://kelompok-3-b.proyeksainsdata.my.id) |
+| 2 | **Klasifikasi Sepatu Rapi Atau Tidak** | Klasifikasi citra penataan sepatu berbasis *Transfer Learning* MobileNetV2 | [Web Demo Sepatu](https://lokonenk.pythonanywhere.com/) |
 | 3 | **Klasifikasi Tutupan Lahan** | Pemetaan tutupan lahan (LULC) Jawa Timur berbasis citra Sentinel-2A 11-Band, Indeks Spektral, & Random Forest | [Streamlit Cloud](https://klasifikasi-tutupan-lahan.streamlit.app/) |
 
 ---

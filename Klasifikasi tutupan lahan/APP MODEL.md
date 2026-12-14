@@ -3,9 +3,10 @@
 Aplikasi web interaktif ini dibangun menggunakan **Streamlit** untuk menyajikan implementasi model *machine learning* terbaru berbasis **11 Band Spektral Sentinel-2A** dan **25 Indeks Spektral Jurnal** dalam klasifikasi dan pemetaan tutupan lahan (*Land Use / Land Cover*) di seluruh wilayah Provinsi Jawa Timur (Resolusi 60m).
 
 :::{note}
-**Akses Aplikasi Demo (Streamlit Cloud):**
+**Akses Aplikasi Demo:**
 Aplikasi web GIS interaktif untuk peta LULC Jawa Timur, komparasi model, dan simulator prediksi 11 band dapat langsung diakses secara publik melalui:
-- **Link Demo Web:** [https://klasifikasi-tutupan-lahan.streamlit.app/](https://klasifikasi-tutupan-lahan.streamlit.app/)
+- **Link Demo Utama:** [https://lulc3b.proyeksainsdata.my.id](https://lulc3b.proyeksainsdata.my.id)
+- **Link Alternatif (Streamlit Cloud):** [https://klasifikasi-tutupan-lahan.streamlit.app/](https://klasifikasi-tutupan-lahan.streamlit.app/)
 :::
 
 ---

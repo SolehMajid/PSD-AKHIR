@@ -5,7 +5,8 @@ Halaman ini mendokumentasikan arsitektur model, strategi pelatihan *Deep Learnin
 :::{note}
 **Akses Aplikasi Demo:**
 Aplikasi web Flask untuk uji kamera langsung, QR Code kamera HP, dan integrasi ESP32-CAM dapat diakses melalui:
-- **Link Demo Web:** [https://lokonenk.pythonanywhere.com/](https://lokonenk.pythonanywhere.com/)
+- **Link Demo Utama:** [https://citra3b.proyeksainsdata.my.id](https://citra3b.proyeksainsdata.my.id)
+- **Link Alternatif:** [https://lokonenk.pythonanywhere.com/](https://lokonenk.pythonanywhere.com/)
 :::
 
 ---

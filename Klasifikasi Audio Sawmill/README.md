@@ -5,7 +5,8 @@ Halaman ini mendokumentasikan alur lengkap sistem **pemantauan dan klasifikasi a
 :::{note}
 **Akses Aplikasi Demo (Server Kampus):**
 Aplikasi *real-time monitoring* dan unggah file audio dijalankan terpisah pada server kampus:
-- **Link Demo Web:** [https://kelompok-3-b.proyeksainsdata.my.id](https://kelompok-3-b.proyeksainsdata.my.id)
+- **Link Demo Utama:** [https://suara3b.proyeksainsdata.my.id](https://suara3b.proyeksainsdata.my.id)
+- **Link Alternatif:** [https://kelompok-3-b.proyeksainsdata.my.id](https://kelompok-3-b.proyeksainsdata.my.id)
 :::
 
 ---
